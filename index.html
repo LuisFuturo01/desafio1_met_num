@@ -591,8 +591,6 @@
             </div>
         </section>
 
-        <!-- ===================== SECCIÓN 4: CONCLUSIONES ===================== -->
-
         <section class="exercise" id="conclusiones">
             <div class="exercise__header">
                 <span class="exercise__number">04</span>
@@ -609,7 +607,7 @@
                         <span class="conclusion-card__icon">📐</span>
                         <h4>4.1 Propagación de Errores en Mediciones Directas e Indirectas</h4>
                     </div>
-                    <p>En el <strong>Ejercicio 1</strong>, se constató empíricamente cómo el error relativo porcentual se duplica al calcular una magnitud derivada de segundo orden (\( A = x^2 \)). Mientras la medida directa del lado tuvo un error relativo del <strong>0.8%</strong>, el área calculada registró un error propagado del <strong>1.6%</strong>. Esto confirma la regla de propagación lineal: \( E_r(A) \approx 2 \cdot E_r(x) \), lo cual es crítico en el diseño de ingeniería para controlar tolerancias acumuladas.</p>
+                    <p>En el <strong>Ejercicio 1</strong>, comprobamos cómo el error se duplica cuando calculamos el área a partir de la medida del lado de una placa (\( A = x^2 \)). Mientras la medida directa del lado tuvo un error porcentual del <strong>0.8%</strong>, el área calculada registró un error propagado del <strong>1.6%</strong> (exactamente el doble). Esto demuestra que en ingeniería y física, los pequeños errores en mediciones simples se van acumulando y multiplicando en cálculos posteriores.</p>
                 </div>
 
                 <div class="conclusion-card">
@@ -617,7 +615,7 @@
                         <span class="conclusion-card__icon">📈</span>
                         <h4>4.2 Precisión de Taylor y Cota del Residuo de Lagrange</h4>
                     </div>
-                    <p>En el <strong>Ejercicio 2</strong>, el incremento del grado del polinomio de Taylor de \( P_1(x) \) a \( P_2(x) \) redujo drásticamente el error relativo porcentual en la estimación de \( e^{0.3} \), pasando de <strong>3.6935%</strong> a tan solo <strong>0.3600%</strong> (un aumento de precisión de un orden de magnitud). Además, se verificó formalmente que la cota del Residuo de Lagrange (\( |R_2| \leq 0.006074 \)) es strictly mayor que el error absoluto real (\( 0.00486 \)), garantizando un límite de truncamiento confiable y matemáticamente riguroso.</p>
+                    <p>En el <strong>Ejercicio 2</strong>, verificamos que al aumentar el grado del polinomio de Taylor de \( P_1(x) \) a \( P_2(x) \), la aproximación de \( e^{0.3} \) se vuelve mucho más exacta: el error se redujo de <strong>3.69%</strong> a solo <strong>0.36%</strong> (diez veces más preciso). Además, confirmamos que la cota del Residuo de Lagrange (\( 0.00607 \)) es claramente mayor que el error real (\( 0.00486 \)), lo que nos asegura un límite máximo de error 100% confiable y seguro.</p>
                 </div>
 
                 <div class="conclusion-card">
@@ -625,7 +623,7 @@
                         <span class="conclusion-card__icon">🔬</span>
                         <h4>4.3 Coherencia Experimental en la Determinación de la Gravedad</h4>
                     </div>
-                    <p>En el <strong>Ejercicio 3</strong>, la estimación experimental arrojó \( g_{exp} = 9.81060 \text{ m/s}^2 \), presentando una discrepancia de \( 0.01060 \text{ m/s}^2 \) respecto al valor de referencia (\( 9.8 \text{ m/s}^2 \)). Mediante la derivada parcial multivariable, la incertidumbre total propagada se calculó en \( \Delta g = 0.05875 \text{ m/s}^2 \). Dado que \( \Delta g > |g_{real} - g_{exp}| \), se concluye que el experimento es <strong>coherente y estadísticamente válido</strong>, ya que las diferencias se explican completamente por la imprecisión instrumental (\( \Delta L \), \( \Delta T \)). Asimismo, la linealización de Taylor arrojó \( P_1(2.006) = 9.8104 \text{ m/s}^2 \), demostrando excelente concordancia con el valor analítico.</p>
+                    <p>En el <strong>Ejercicio 3</strong>, obtuvimos experimentalmente una gravedad de \( g_{exp} = 9.8106 \text{ m/s}^2 \), con una pequeña diferencia de \( 0.0106 \text{ m/s}^2 \) respecto al valor real (\( 9.8 \text{ m/s}^2 \)). Al calcular la incertidumbre propagada de nuestros instrumentos (\( \Delta g = 0.05875 \text{ m/s}^2 \)), vimos que este margen de error es mayor que la diferencia observada. Por lo tanto, <strong>el experimento es plenamente coherente y confiable</strong>, ya que las variaciones se explican por la tolerancia de la regla y el cronómetro. Además, la aproximación de Taylor dio \( 9.8104 \text{ m/s}^2 \), coincidiendo casi exactamente con el cálculo directo.</p>
                 </div>
 
                 <div class="conclusion-card">
@@ -633,10 +631,11 @@
                         <span class="conclusion-card__icon">💡</span>
                         <h4>4.4 Importancia del Cálculo y los Métodos Numéricos</h4>
                     </div>
-                    <p>El desarrollo integrador demuestra que la combinación del Cálculo Diferencial y los Métodos Numéricos resulta indispensable en las ciencias applied. Permite cuantificar la incertidumbre, predecir el impacto de los errores de medición en modelos físicos no lineales y acotar los errores de truncamiento en aproximaciones computacionales, garantizando decisiones de ingeniería fundamentadas y seguras.</p>
+                    <p>En conclusión, combinar el Cálculo Diferencial y los Métodos Numéricos es fundamental para la ingeniería. Nos permite medir y controlar la incertidumbre en experimentos reales, predecir el impacto de los errores de medición y garantizar que los resultados de laboratorio y modelos físicos sean precisos, entendibles y totalmente seguros.</p>
                 </div>
             </div>
         </section>
+
 
     </main>
 
