@@ -1,7 +1,10 @@
 /* ================================================
    APP.JS — Desafío Integrador Cálculo I
-   Interactive charts, scroll animations, particles
+   Real-Time Dynamic Recalculations & Interactive Charts
    ================================================ */
+
+let chartEj1, chartEj2, chartEj2Errors, chartEj3, chartEj3Errors;
+let mathJaxTimer = null;
 
 document.addEventListener('DOMContentLoaded', () => {
     initParticles();
@@ -9,17 +12,27 @@ document.addEventListener('DOMContentLoaded', () => {
     initStickyNav();
     initModal();
     initCharts();
+    initParamListeners();
 });
 
+/* Helper for debouncing MathJax typesetting */
+function triggerMathJax() {
+    if (mathJaxTimer) clearTimeout(mathJaxTimer);
+    mathJaxTimer = setTimeout(() => {
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise().catch(err => console.log('MathJax error:', err));
+        }
+    }, 150);
+}
+
 /* ================================================
-   FLOATING PARTICLES (Hero background)
+   FLOATING PARTICLES
    ================================================ */
 function initParticles() {
     const container = document.getElementById('particles');
     if (!container) return;
 
-    const PARTICLE_COUNT = 40;
-
+    const PARTICLE_COUNT = 35;
     for (let i = 0; i < PARTICLE_COUNT; i++) {
         const dot = document.createElement('div');
         const size = Math.random() * 4 + 1;
@@ -43,80 +56,46 @@ function initParticles() {
 
         container.appendChild(dot);
     }
-
-    // Add the keyframes
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes particleFloat {
-            0%   { transform: translate(0, 0) scale(1); opacity: 0.3; }
-            50%  { transform: translate(${rand(-30, 30)}px, ${rand(-40, 40)}px) scale(1.3); opacity: 0.7; }
-            100% { transform: translate(${rand(-20, 20)}px, ${rand(-30, 30)}px) scale(0.8); opacity: 0.2; }
-        }
-    `;
-    document.head.appendChild(style);
-}
-
-function rand(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
 /* ================================================
-   SCROLL ANIMATIONS (Intersection Observer)
+   SCROLL ANIMATIONS & NAV
    ================================================ */
 function initScrollAnimations() {
     const steps = document.querySelectorAll('.step');
-
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
             }
         });
-    }, {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
-    });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
 
     steps.forEach(step => observer.observe(step));
 }
 
-/* ================================================
-   STICKY NAV — Active state tracking
-   ================================================ */
 function initStickyNav() {
     const nav = document.getElementById('stickyNav');
     const links = document.querySelectorAll('.nav-sticky__link');
     const sections = document.querySelectorAll('.exercise');
 
-    // Scroll-based class
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 100) {
-            nav.classList.add('scrolled');
-        } else {
-            nav.classList.remove('scrolled');
-        }
+        if (window.scrollY > 100) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
 
-        // Active section
         let current = '';
         sections.forEach(section => {
             const rect = section.getBoundingClientRect();
-            if (rect.top <= 150 && rect.bottom > 150) {
-                current = section.id;
-            }
+            if (rect.top <= 150 && rect.bottom > 150) current = section.id;
         });
 
         links.forEach(link => {
             link.classList.remove('active');
-            if (link.getAttribute('data-target') === current) {
-                link.classList.add('active');
-            }
+            if (link.getAttribute('data-target') === current) link.classList.add('active');
         });
     });
 }
 
-/* ================================================
-   MODAL — Open / Close Integrantes
-   ================================================ */
 function initModal() {
     const overlay = document.getElementById('modalOverlay');
     const btnFab = document.getElementById('btnIntegrantesFab');
@@ -124,42 +103,305 @@ function initModal() {
     const btnClose = document.getElementById('btnCloseModal');
 
     if (!overlay) return;
+    function openModal() { overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeModal() { overlay.classList.remove('active'); document.body.style.overflow = ''; }
 
-    function openModal() {
-        overlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-
-    // Open triggers
     if (btnFab) btnFab.addEventListener('click', openModal);
     if (btnHero) btnHero.addEventListener('click', openModal);
-
-    // Close triggers
     if (btnClose) btnClose.addEventListener('click', closeModal);
 
-    // Click outside modal to close
-    overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) closeModal();
-    });
-
-    // Escape key to close
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && overlay.classList.contains('active')) {
-            closeModal();
-        }
+        if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal();
     });
 }
 
 /* ================================================
-   CHART.JS — All Interactive Charts
+   PARAM LISTENERS & RECALCULATIONS
+   ================================================ */
+function initParamListeners() {
+    // Ejercicio 1 inputs
+    const inpXa = document.getElementById('inp-ej1-xa');
+    const inpXv = document.getElementById('inp-ej1-xv');
+    const btnReset1 = document.getElementById('btn-reset-ej1');
+
+    if (inpXa && inpXv) {
+        [inpXa, inpXv].forEach(inp => inp.addEventListener('input', recalcEj1));
+        if (btnReset1) {
+            btnReset1.addEventListener('click', () => {
+                inpXa.value = 12.4;
+                inpXv.value = 12.5;
+                recalcEj1();
+            });
+        }
+    }
+
+    // Ejercicio 2 inputs
+    const inpEj2X = document.getElementById('inp-ej2-x');
+    const inpEj2A = document.getElementById('inp-ej2-a');
+    const btnReset2 = document.getElementById('btn-reset-ej2');
+
+    if (inpEj2X && inpEj2A) {
+        [inpEj2X, inpEj2A].forEach(inp => inp.addEventListener('input', recalcEj2));
+        if (btnReset2) {
+            btnReset2.addEventListener('click', () => {
+                inpEj2X.value = 0.3;
+                inpEj2A.value = 0;
+                recalcEj2();
+            });
+        }
+    }
+
+    // Ejercicio 3 inputs
+    const inpEj3L = document.getElementById('inp-ej3-L');
+    const inpEj3DL = document.getElementById('inp-ej3-dL');
+    const inpEj3T = document.getElementById('inp-ej3-T');
+    const inpEj3DT = document.getElementById('inp-ej3-dT');
+    const inpEj3Greal = document.getElementById('inp-ej3-greal');
+    const btnReset3 = document.getElementById('btn-reset-ej3');
+
+    if (inpEj3L && inpEj3DL && inpEj3T && inpEj3DT && inpEj3Greal) {
+        [inpEj3L, inpEj3DL, inpEj3T, inpEj3DT, inpEj3Greal].forEach(inp => inp.addEventListener('input', recalcEj3));
+        if (btnReset3) {
+            btnReset3.addEventListener('click', () => {
+                inpEj3L.value = 1.000;
+                inpEj3DL.value = 0.002;
+                inpEj3T.value = 2.006;
+                inpEj3DT.value = 0.004;
+                inpEj3Greal.value = 9.8;
+                recalcEj3();
+            });
+        }
+    }
+}
+
+/* ---------- RECALC EJERCICIO 1 ---------- */
+function recalcEj1() {
+    const xa = parseFloat(document.getElementById('inp-ej1-xa').value) || 0;
+    const xv = parseFloat(document.getElementById('inp-ej1-xv').value) || 0.0001;
+
+    const ea = Math.abs(xv - xa);
+    const er = (ea / Math.abs(xv)) * 100;
+    const da = Math.abs(2 * xv) * ea;
+    const areal = xv * xv;
+    const era = (da / areal) * 100;
+
+    // Statement displays
+    document.getElementById('disp-ej1-xa').textContent = xa.toFixed(2);
+    document.getElementById('disp-ej1-xv').textContent = xv.toFixed(2);
+    document.getElementById('svg-ej1-xa').textContent = xa.toFixed(1);
+    document.getElementById('svg-ej1-xv').textContent = xv.toFixed(1);
+    document.getElementById('svg-ej1-dx').textContent = ea.toFixed(3);
+
+    // Step formulas & badges
+    document.getElementById('box-ej1-ea').innerHTML = `\\[ E_a = |x_v - x_a| = |${xv} - ${xa}| = ${ea.toFixed(4)} \\text{ cm} \\]`;
+    document.getElementById('badge-ej1-ea').innerHTML = `\\( E_a = ${ea.toFixed(4)} \\text{ cm} \\)`;
+
+    document.getElementById('box-ej1-er').innerHTML = `\\[ E_r(\\%) = \\frac{E_a}{|x_v|} \\times 100\\% = \\frac{${ea.toFixed(4)}}{${xv}} \\times 100\\% = ${er.toFixed(4)}\\% \\]`;
+    document.getElementById('badge-ej1-er').innerHTML = `\\( E_r(\\%) = ${er.toFixed(4)}\\% \\)`;
+
+    document.getElementById('box-ej1-da').innerHTML = `\\[ \\Delta A \\approx |A'(x_v)| \\cdot \\Delta x = |2 \\times ${xv}| \\times ${ea.toFixed(4)} = ${(2 * xv).toFixed(2)} \\times ${ea.toFixed(4)} = ${da.toFixed(4)} \\text{ cm}^2 \\]`;
+    document.getElementById('badge-ej1-da').innerHTML = `\\( \\Delta A = ${da.toFixed(4)} \\text{ cm}^2 \\)`;
+
+    document.getElementById('val-ej1-areal').textContent = areal.toFixed(4);
+    document.getElementById('box-ej1-era').innerHTML = `\\[ E_r(A)(\\%) = \\frac{\\Delta A}{A} \\times 100\\% = \\frac{${da.toFixed(4)}}{${areal.toFixed(4)}} \\times 100\\% = ${era.toFixed(4)}\\% \\]`;
+    document.getElementById('badge-ej1-era').innerHTML = `\\( E_r(A)(\\%) = ${era.toFixed(4)}\\% \\)`;
+
+    document.getElementById('val-ej1-era-disp').textContent = era.toFixed(2);
+    document.getElementById('val-ej1-er-disp').textContent = er.toFixed(2);
+
+    // Update Chart 1
+    if (chartEj1) {
+        chartEj1.data.datasets[0].data = [parseFloat(ea.toFixed(4)), parseFloat(er.toFixed(4))];
+        chartEj1.data.datasets[1].data = [parseFloat(da.toFixed(4)), parseFloat(era.toFixed(4))];
+        chartEj1.update();
+    }
+
+    triggerMathJax();
+}
+
+/* ---------- RECALC EJERCICIO 2 ---------- */
+function recalcEj2() {
+    const x = parseFloat(document.getElementById('inp-ej2-x').value) || 0;
+    const a = parseFloat(document.getElementById('inp-ej2-a').value) || 0;
+
+    const ereal = Math.exp(x);
+    const deltaX = x - a;
+    const p1 = Math.exp(a) * (1 + deltaX);
+    const p2 = Math.exp(a) * (1 + deltaX + Math.pow(deltaX, 2) / 2);
+
+    const eaP1 = Math.abs(ereal - p1);
+    const erP1 = (eaP1 / ereal) * 100;
+    const eaP2 = Math.abs(ereal - p2);
+    const erP2 = (eaP2 / ereal) * 100;
+    const lagrange = (ereal / 6) * Math.pow(Math.abs(deltaX), 3);
+
+    // Statement displays
+    document.getElementById('disp-ej2-a').textContent = a;
+    ['disp-ej2-x', 'disp-ej2-x2', 'disp-ej2-x3', 'disp-ej2-x4', 'disp-ej2-x5'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = x;
+    });
+
+    // Step formulas & badges
+    document.getElementById('box-ej2-p1-eval').innerHTML = `\\[ P_1(${x}) = 1 + ${x} = ${p1.toFixed(5)} \\]`;
+    document.getElementById('box-ej2-p2-eval').innerHTML = `\\[ P_2(${x}) = 1 + ${x} + \\frac{(${x})^2}{2} = 1 + ${x} + ${(Math.pow(x,2)/2).toFixed(5)} = ${p2.toFixed(5)} \\]`;
+    document.getElementById('badge-ej2-ereal').innerHTML = `\\( e^{${x}} = ${ereal.toFixed(7)} \\)`;
+
+    document.getElementById('box-ej2-p1-err').innerHTML = `\\[ E_a(P_1) = |e^{${x}} - P_1(${x})| = |${ereal.toFixed(5)} - ${p1.toFixed(5)}| = ${eaP1.toFixed(5)} \\] \\[ E_r(P_1) = \\frac{${eaP1.toFixed(5)}}{${ereal.toFixed(5)}} \\times 100\\% = ${erP1.toFixed(4)}\\% \\]`;
+    document.getElementById('box-ej2-p2-err').innerHTML = `\\[ E_a(P_2) = |e^{${x}} - P_2(${x})| = |${ereal.toFixed(5)} - ${p2.toFixed(5)}| = ${eaP2.toFixed(5)} \\] \\[ E_r(P_2) = \\frac{${eaP2.toFixed(5)}}{${ereal.toFixed(5)}} \\times 100\\% = ${erP2.toFixed(4)}\\% \\]`;
+
+    document.getElementById('tbl-ej2-p1-val').textContent = p1.toFixed(5);
+    document.getElementById('tbl-ej2-p1-ea').textContent = eaP1.toFixed(5);
+    document.getElementById('tbl-ej2-p1-er').textContent = `${erP1.toFixed(4)}%`;
+    document.getElementById('tbl-ej2-p2-val').textContent = p2.toFixed(5);
+    document.getElementById('tbl-ej2-p2-ea').textContent = eaP2.toFixed(5);
+    document.getElementById('tbl-ej2-p2-er').textContent = `${erP2.toFixed(4)}%`;
+
+    document.getElementById('box-ej2-lagrange-eval').innerHTML = `\\[ |R_2(${x})| \\leq \\frac{e^{${x}}}{3!} \\cdot (${x})^3 = \\frac{${ereal.toFixed(5)}}{6} \\times ${Math.pow(x,3).toFixed(5)} = ${lagrange.toFixed(6)} \\]`;
+    document.getElementById('badge-ej2-lagrange').innerHTML = `\\( |R_2| \\leq ${lagrange.toFixed(6)} \\)`;
+
+    document.getElementById('val-ej2-ea-disp').textContent = eaP2.toFixed(5);
+    document.getElementById('val-ej2-lagrange-disp').textContent = lagrange.toFixed(6);
+
+    // Update Chart 2
+    if (chartEj2) {
+        const xVals = [];
+        const yExp = [];
+        const yP1Arr = [];
+        const yP2Arr = [];
+        const minX = Math.min(-0.5, x - 0.5);
+        const maxX = Math.max(1.5, x + 0.5);
+        const step = (maxX - minX) / 100;
+
+        for (let ix = minX; ix <= maxX; ix += step) {
+            xVals.push(ix.toFixed(2));
+            yExp.push(Math.exp(ix));
+            yP1Arr.push(1 + ix);
+            yP2Arr.push(1 + ix + (ix * ix) / 2);
+        }
+
+        chartEj2.data.labels = xVals;
+        chartEj2.data.datasets[0].data = yExp;
+        chartEj2.data.datasets[1].data = yP1Arr;
+        chartEj2.data.datasets[2].data = yP2Arr;
+        chartEj2.update();
+    }
+
+    // Update Chart 3
+    if (chartEj2Errors) {
+        chartEj2Errors.data.datasets[0].data = [
+            parseFloat(eaP1.toFixed(5)),
+            parseFloat(eaP2.toFixed(5)),
+            parseFloat(lagrange.toFixed(6))
+        ];
+        chartEj2Errors.update();
+    }
+
+    triggerMathJax();
+}
+
+/* ---------- RECALC EJERCICIO 3 ---------- */
+function recalcEj3() {
+    const L = parseFloat(document.getElementById('inp-ej3-L').value) || 1.000;
+    const dL = parseFloat(document.getElementById('inp-ej3-dL').value) || 0.002;
+    const T = parseFloat(document.getElementById('inp-ej3-T').value) || 2.006;
+    const dT = parseFloat(document.getElementById('inp-ej3-dT').value) || 0.004;
+    const greal = parseFloat(document.getElementById('inp-ej3-greal').value) || 9.8;
+
+    const pi2 = Math.PI * Math.PI;
+    const gexp = (4 * pi2 * L) / (T * T);
+    const ea = Math.abs(greal - gexp);
+    const er = (ea / greal) * 100;
+
+    const dgl = (4 * pi2) / (T * T);
+    const dgt = -(8 * pi2 * L) / Math.pow(T, 3);
+    const deltag = Math.abs(dgl) * dL + Math.abs(dgt) * dT;
+
+    // Taylor around T0 = 2.0
+    const T0 = 2.0;
+    const gT0 = (4 * pi2 * L) / (T0 * T0);
+    const dgT0 = -(8 * pi2 * L) / Math.pow(T0, 3);
+    const taylorVal = gT0 + dgT0 * (T - T0);
+
+    // Statement displays
+    document.getElementById('disp-ej3-L').textContent = L.toFixed(3);
+    document.getElementById('disp-ej3-dL').textContent = dL.toFixed(3);
+    document.getElementById('disp-ej3-T').textContent = T.toFixed(3);
+    document.getElementById('disp-ej3-dT').textContent = dT.toFixed(3);
+    document.getElementById('disp-ej3-greal').textContent = greal;
+
+    document.getElementById('svg-ej3-L').textContent = L.toFixed(3);
+    document.getElementById('svg-ej3-T').textContent = T.toFixed(3);
+
+    // Step formulas
+    document.getElementById('box-ej3-gexp').innerHTML = `\\[ g_{exp} = \\frac{4\\pi^2 (${L})}{(${T})^2} = \\frac{${(4*pi2*L).toFixed(4)}}{${(T*T).toFixed(4)}} = ${gexp.toFixed(5)} \\text{ m/s}^2 \\]`;
+    document.getElementById('badge-ej3-gexp').innerHTML = `\\( g_{exp} = ${gexp.toFixed(5)} \\text{ m/s}^2 \\)`;
+
+    document.getElementById('box-ej3-errors').innerHTML = `\\[ E_a = |g_{real} - g_{exp}| = |${greal} - ${gexp.toFixed(5)}| = ${ea.toFixed(5)} \\text{ m/s}^2 \\] \\[ E_r(\\%) = \\frac{${ea.toFixed(5)}}{${greal}} \\times 100\\% = ${er.toFixed(4)}\\% \\]`;
+
+    document.getElementById('box-ej3-dgl').innerHTML = `\\[ \\frac{\\partial g}{\\partial L} = \\frac{4\\pi^2}{(${T})^2} = \\frac{39.4784}{${(T*T).toFixed(4)}} = ${dgl.toFixed(4)} \\text{ s}^{-2} \\]`;
+    document.getElementById('box-ej3-dgt').innerHTML = `\\[ \\frac{\\partial g}{\\partial T} = -\\frac{8\\pi^2 (${L})}{(${T})^3} = -\\frac{${(8*pi2*L).toFixed(4)}}{${(Math.pow(T,3)).toFixed(4)}} = ${dgt.toFixed(4)} \\text{ m/s}^3 \\]`;
+
+    document.getElementById('box-ej3-deltag').innerHTML = `\\[ \\Delta g = |${dgl.toFixed(4)}| \\times (${dL}) + |${dgt.toFixed(4)}| \\times (${dT}) = ${deltag.toFixed(5)} \\text{ m/s}^2 \\]`;
+    document.getElementById('badge-ej3-deltag').innerHTML = `\\( \\Delta g = ${deltag.toFixed(5)} \\text{ m/s}^2 \\)`;
+
+    document.getElementById('val-ej3-ea-disp').textContent = ea.toFixed(5);
+    document.getElementById('val-ej3-deltag-disp').textContent = deltag.toFixed(5);
+
+    const verdictEl = document.getElementById('val-ej3-coherence-verdict');
+    if (verdictEl) {
+        if (deltag >= ea) {
+            verdictEl.innerHTML = `<strong>Conclusión de coherencia:</strong> Como <strong>\\( \\Delta g (${deltag.toFixed(5)}) \\geq E_a (${ea.toFixed(5)}) \\)</strong>, la discrepancia observada se encuentra dentro del margen de error instrumental. ¡El resultado experimental es plenamente coherente!`;
+        } else {
+            verdictEl.innerHTML = `<strong>Conclusión de coherencia:</strong> Como <strong>\\( \\Delta g (${deltag.toFixed(5)}) < E_a (${ea.toFixed(5)}) \\)</strong>, la discrepancia observada supera la incertidumbre estimada, lo que sugiere errores adicionales no contemplados.`;
+        }
+    }
+
+    document.getElementById('box-ej3-taylor-eval').innerHTML = `\\[ g(2) = \\pi^2 (${L}) = ${gT0.toFixed(5)} \\text{ m/s}^2, \\quad g'(2) = -\\pi^2 (${L}) = ${dgT0.toFixed(5)} \\text{ m/s}^3 \\]`;
+    document.getElementById('box-ej3-taylor-poly').innerHTML = `\\[ P_1(${T}) = ${gT0.toFixed(5)} + (${dgT0.toFixed(5)})(${T} - 2) = ${taylorVal.toFixed(5)} \\text{ m/s}^2 \\]`;
+    document.getElementById('badge-ej3-taylor').innerHTML = `\\( P_1(${T}) \\approx ${taylorVal.toFixed(4)} \\text{ m/s}^2 \\)`;
+
+    document.getElementById('val-ej3-gexp-disp').textContent = gexp.toFixed(5);
+    document.getElementById('val-ej3-taylor-disp').textContent = taylorVal.toFixed(5);
+
+    // Update Chart 4
+    if (chartEj3) {
+        const tVals = [];
+        const yGrealArr = [];
+        const yTaylorArr = [];
+        const minT = Math.min(1.7, T - 0.3);
+        const maxT = Math.max(2.3, T + 0.3);
+        const stepT = (maxT - minT) / 100;
+
+        for (let t = minT; t <= maxT; t += stepT) {
+            tVals.push(t.toFixed(3));
+            yGrealArr.push((4 * pi2 * L) / (t * t));
+            yTaylorArr.push(gT0 + dgT0 * (t - 2));
+        }
+
+        chartEj3.data.labels = tVals;
+        chartEj3.data.datasets[0].data = yGrealArr;
+        chartEj3.data.datasets[1].data = yTaylorArr;
+        chartEj3.update();
+    }
+
+    // Update Chart 5
+    if (chartEj3Errors) {
+        chartEj3Errors.data.datasets[0].data = [
+            parseFloat(ea.toFixed(5)),
+            parseFloat(deltag.toFixed(5))
+        ];
+        chartEj3Errors.update();
+    }
+
+    triggerMathJax();
+}
+
+/* ================================================
+   INITIALIZE CHARTS
    ================================================ */
 function initCharts() {
-    // Global chart defaults
     Chart.defaults.color = '#94a3b8';
     Chart.defaults.font.family = "'Inter', sans-serif";
     Chart.defaults.font.size = 13;
@@ -173,12 +415,10 @@ function initCharts() {
     createChartEj3Errors();
 }
 
-/* ---------- EJERCICIO 1: Comparación de Errores ---------- */
 function createChartEj1() {
     const ctx = document.getElementById('chart-ej1');
     if (!ctx) return;
-
-    new Chart(ctx, {
+    chartEj1 = new Chart(ctx, {
         type: 'bar',
         data: {
             labels: ['Error Absoluto', 'Error Relativo (%)'],
@@ -209,40 +449,25 @@ function createChartEj1() {
             plugins: {
                 tooltip: {
                     backgroundColor: 'rgba(15, 23, 42, 0.95)',
-                    titleFont: { weight: '600' },
                     padding: 12,
                     cornerRadius: 8,
                     borderColor: 'rgba(148, 163, 184, 0.15)',
                     borderWidth: 1,
                 },
-                legend: {
-                    position: 'top',
-                }
+                legend: { position: 'top' }
             },
             scales: {
-                x: {
-                    grid: { color: 'rgba(148, 163, 184, 0.08)' },
-                },
-                y: {
-                    grid: { color: 'rgba(148, 163, 184, 0.08)' },
-                    beginAtZero: true,
-                    title: {
-                        display: true,
-                        text: 'Valor',
-                        color: '#94a3b8',
-                    }
-                }
+                x: { grid: { color: 'rgba(148, 163, 184, 0.08)' } },
+                y: { grid: { color: 'rgba(148, 163, 184, 0.08)' }, beginAtZero: true }
             }
         }
     });
 }
 
-/* ---------- EJERCICIO 2: e^x vs P1 vs P2 ---------- */
 function createChartEj2() {
     const ctx = document.getElementById('chart-ej2');
     if (!ctx) return;
 
-    // Generate data points
     const xValues = [];
     const yExp = [];
     const yP1 = [];
@@ -255,7 +480,7 @@ function createChartEj2() {
         yP2.push(1 + x + (x * x) / 2);
     }
 
-    new Chart(ctx, {
+    chartEj2 = new Chart(ctx, {
         type: 'line',
         data: {
             labels: xValues,
@@ -264,7 +489,6 @@ function createChartEj2() {
                     label: 'eˣ (real)',
                     data: yExp,
                     borderColor: '#f43f5e',
-                    backgroundColor: 'rgba(244, 63, 94, 0.08)',
                     borderWidth: 3,
                     pointRadius: 0,
                     fill: false,
@@ -274,7 +498,6 @@ function createChartEj2() {
                     label: 'P₁(x) = 1 + x',
                     data: yP1,
                     borderColor: '#38bdf8',
-                    backgroundColor: 'rgba(56, 189, 248, 0.08)',
                     borderWidth: 2,
                     pointRadius: 0,
                     borderDash: [6, 3],
@@ -285,7 +508,6 @@ function createChartEj2() {
                     label: 'P₂(x) = 1 + x + x²/2',
                     data: yP2,
                     borderColor: '#34d399',
-                    backgroundColor: 'rgba(52, 211, 153, 0.08)',
                     borderWidth: 2,
                     pointRadius: 0,
                     borderDash: [10, 4],
@@ -297,10 +519,7 @@ function createChartEj2() {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            interaction: {
-                mode: 'index',
-                intersect: false,
-            },
+            interaction: { mode: 'index', intersect: false },
             plugins: {
                 tooltip: {
                     backgroundColor: 'rgba(15, 23, 42, 0.95)',
@@ -308,68 +527,30 @@ function createChartEj2() {
                     cornerRadius: 8,
                     borderColor: 'rgba(148, 163, 184, 0.15)',
                     borderWidth: 1,
-                    callbacks: {
-                        title: (items) => `x = ${items[0].label}`,
-                    }
+                    callbacks: { title: (items) => `x = ${items[0].label}` }
                 },
-                legend: { position: 'top' },
-                annotation: {
-                    annotations: {
-                        line1: {
-                            type: 'line',
-                            xMin: '0.30',
-                            xMax: '0.30',
-                            borderColor: 'rgba(251, 191, 36, 0.5)',
-                            borderWidth: 2,
-                            borderDash: [5, 5],
-                        }
-                    }
-                }
+                legend: { position: 'top' }
             },
             scales: {
-                x: {
-                    grid: { color: 'rgba(148, 163, 184, 0.06)' },
-                    ticks: {
-                        maxTicksLimit: 10,
-                        callback: function(value, index) {
-                            const v = parseFloat(this.getLabelForValue(value));
-                            if (v % 0.5 === 0 || v === 0.3) return v;
-                            return null;
-                        }
-                    },
-                    title: { display: true, text: 'x', color: '#94a3b8' }
-                },
-                y: {
-                    grid: { color: 'rgba(148, 163, 184, 0.06)' },
-                    title: { display: true, text: 'f(x)', color: '#94a3b8' }
-                }
+                x: { grid: { color: 'rgba(148, 163, 184, 0.06)' } },
+                y: { grid: { color: 'rgba(148, 163, 184, 0.06)' } }
             }
         }
     });
 }
 
-/* ---------- EJERCICIO 2: Error bars comparison ---------- */
 function createChartEj2Errors() {
     const ctx = document.getElementById('chart-ej2-errors');
     if (!ctx) return;
-
-    new Chart(ctx, {
+    chartEj2Errors = new Chart(ctx, {
         type: 'bar',
         data: {
             labels: ['Error Abs. P₁', 'Error Abs. P₂', 'Cota Lagrange (P₂)'],
             datasets: [{
                 label: 'Valor',
                 data: [0.04986, 0.00486, 0.006074],
-                backgroundColor: [
-                    'rgba(56, 189, 248, 0.7)',
-                    'rgba(52, 211, 153, 0.7)',
-                    'rgba(251, 191, 36, 0.7)',
-                ],
-                borderColor: [
-                    '#38bdf8',
-                    '#34d399',
-                    '#fbbf24',
-                ],
+                backgroundColor: ['rgba(56, 189, 248, 0.7)', 'rgba(52, 211, 153, 0.7)', 'rgba(251, 191, 36, 0.7)'],
+                borderColor: ['#38bdf8', '#34d399', '#fbbf24'],
                 borderWidth: 2,
                 borderRadius: 8,
                 barPercentage: 0.5,
@@ -378,31 +559,15 @@ function createChartEj2Errors() {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: {
-                tooltip: {
-                    backgroundColor: 'rgba(15, 23, 42, 0.95)',
-                    padding: 12,
-                    cornerRadius: 8,
-                    borderColor: 'rgba(148, 163, 184, 0.15)',
-                    borderWidth: 1,
-                },
-                legend: { display: false },
-            },
+            plugins: { legend: { display: false } },
             scales: {
-                x: {
-                    grid: { color: 'rgba(148, 163, 184, 0.08)' },
-                },
-                y: {
-                    grid: { color: 'rgba(148, 163, 184, 0.08)' },
-                    beginAtZero: true,
-                    title: { display: true, text: 'Error', color: '#94a3b8' }
-                }
+                x: { grid: { color: 'rgba(148, 163, 184, 0.08)' } },
+                y: { grid: { color: 'rgba(148, 163, 184, 0.08)' }, beginAtZero: true }
             }
         }
     });
 }
 
-/* ---------- EJERCICIO 3: g(T) vs Taylor ---------- */
 function createChartEj3() {
     const ctx = document.getElementById('chart-ej3');
     if (!ctx) return;
@@ -418,7 +583,7 @@ function createChartEj3() {
         yTaylor.push(pi2 + (-pi2) * (t - 2));
     }
 
-    new Chart(ctx, {
+    chartEj3 = new Chart(ctx, {
         type: 'line',
         data: {
             labels: tValues,
@@ -447,66 +612,28 @@ function createChartEj3() {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            interaction: {
-                mode: 'index',
-                intersect: false,
-            },
-            plugins: {
-                tooltip: {
-                    backgroundColor: 'rgba(15, 23, 42, 0.95)',
-                    padding: 12,
-                    cornerRadius: 8,
-                    borderColor: 'rgba(148, 163, 184, 0.15)',
-                    borderWidth: 1,
-                    callbacks: {
-                        title: (items) => `T = ${items[0].label} s`,
-                        label: (item) => `${item.dataset.label}: ${parseFloat(item.raw).toFixed(4)} m/s²`,
-                    }
-                },
-                legend: { position: 'top' },
-            },
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'top' } },
             scales: {
-                x: {
-                    grid: { color: 'rgba(148, 163, 184, 0.06)' },
-                    ticks: {
-                        maxTicksLimit: 8,
-                        callback: function(value, index) {
-                            const v = parseFloat(this.getLabelForValue(value));
-                            if (Math.abs(v % 0.1) < 0.003 || Math.abs(v - 2.006) < 0.003) return v.toFixed(1);
-                            return null;
-                        }
-                    },
-                    title: { display: true, text: 'T (s)', color: '#94a3b8' }
-                },
-                y: {
-                    grid: { color: 'rgba(148, 163, 184, 0.06)' },
-                    title: { display: true, text: 'g (m/s²)', color: '#94a3b8' }
-                }
+                x: { grid: { color: 'rgba(148, 163, 184, 0.06)' } },
+                y: { grid: { color: 'rgba(148, 163, 184, 0.06)' } }
             }
         }
     });
 }
 
-/* ---------- EJERCICIO 3: Discrepancia vs Incertidumbre ---------- */
 function createChartEj3Errors() {
     const ctx = document.getElementById('chart-ej3-errors');
     if (!ctx) return;
-
-    new Chart(ctx, {
+    chartEj3Errors = new Chart(ctx, {
         type: 'bar',
         data: {
             labels: ['Discrepancia real |g_real − g_exp|', 'Incertidumbre propagada Δg'],
             datasets: [{
                 label: 'Valor (m/s²)',
                 data: [0.01060, 0.05875],
-                backgroundColor: [
-                    'rgba(244, 63, 94, 0.7)',
-                    'rgba(52, 211, 153, 0.7)',
-                ],
-                borderColor: [
-                    '#f43f5e',
-                    '#34d399',
-                ],
+                backgroundColor: ['rgba(244, 63, 94, 0.7)', 'rgba(52, 211, 153, 0.7)'],
+                borderColor: ['#f43f5e', '#34d399'],
                 borderWidth: 2,
                 borderRadius: 8,
                 barPercentage: 0.45,
@@ -516,28 +643,10 @@ function createChartEj3Errors() {
             responsive: true,
             maintainAspectRatio: false,
             indexAxis: 'y',
-            plugins: {
-                tooltip: {
-                    backgroundColor: 'rgba(15, 23, 42, 0.95)',
-                    padding: 12,
-                    cornerRadius: 8,
-                    borderColor: 'rgba(148, 163, 184, 0.15)',
-                    borderWidth: 1,
-                    callbacks: {
-                        label: (item) => `${item.raw.toFixed(5)} m/s²`
-                    }
-                },
-                legend: { display: false },
-            },
+            plugins: { legend: { display: false } },
             scales: {
-                x: {
-                    grid: { color: 'rgba(148, 163, 184, 0.08)' },
-                    beginAtZero: true,
-                    title: { display: true, text: 'm/s²', color: '#94a3b8' }
-                },
-                y: {
-                    grid: { color: 'rgba(148, 163, 184, 0.08)' },
-                }
+                x: { grid: { color: 'rgba(148, 163, 184, 0.08)' }, beginAtZero: true },
+                y: { grid: { color: 'rgba(148, 163, 184, 0.08)' } }
             }
         }
     });

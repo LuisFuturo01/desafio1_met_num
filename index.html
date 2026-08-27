@@ -57,12 +57,36 @@
                 </div>
             </div>
 
+            <!-- Control de Parámetros Dinámicos (Ejercicio 1) -->
+            <div class="param-panel">
+                <div class="param-panel__header">
+                    <span class="param-panel__badge">🎛️ DATOS EDITABLES EN TIEMPO REAL</span>
+                    <button class="btn-reset" id="btn-reset-ej1" type="button" title="Restablecer valores por defecto">↺ Restablecer</button>
+                </div>
+                <div class="param-panel__grid">
+                    <div class="param-input-group">
+                        <label class="param-label" for="inp-ej1-xa">Valor Medido (\( x_a \)):</label>
+                        <div class="param-input-wrapper">
+                            <input type="number" class="param-input" id="inp-ej1-xa" value="12.4" step="0.1">
+                            <span class="param-unit">cm</span>
+                        </div>
+                    </div>
+                    <div class="param-input-group">
+                        <label class="param-label" for="inp-ej1-xv">Valor Real / Referencia (\( x_v \)):</label>
+                        <div class="param-input-wrapper">
+                            <input type="number" class="param-input" id="inp-ej1-xv" value="12.5" step="0.1">
+                            <span class="param-unit">cm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Enunciado -->
             <div class="statement">
                 <div class="statement__icon">📐</div>
                 <div class="statement__body">
                     <h3>Enunciado</h3>
-                    <p>Un ingeniero mide el lado de una placa cuadrada y obtiene \( x_a = 12.4 \) cm, mientras que el valor de referencia (certificado) es \( x_v = 12.5 \) cm.</p>
+                    <p>Un ingeniero mide el lado de una placa cuadrada y obtiene \( x_a = \) <strong class="highlight-val" id="disp-ej1-xa">12.4</strong> cm, mientras que el valor de referencia (certificado) es \( x_v = \) <strong class="highlight-val" id="disp-ej1-xv">12.5</strong> cm.</p>
                     <ol type="a">
                         <li>Calcule el error absoluto \( E_a \).</li>
                         <li>Calcule el error relativo porcentual \( E_r(\%) \).</li>
@@ -84,13 +108,13 @@
                             <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite"/>
                         </rect>
                         <!-- Etiquetas -->
-                        <text x="170" y="28" font-family="Inter" font-size="13" text-anchor="middle" fill="#60a5fa" font-weight="600">x<tspan baseline-shift="sub" font-size="10">v</tspan> = 12.5 cm (Real)</text>
-                        <text x="38" y="130" font-family="Inter" font-size="12" text-anchor="middle" fill="#a78bfa" font-weight="600" transform="rotate(-90 38 130)">x<tspan baseline-shift="sub" font-size="9">a</tspan> = 12.4 cm</text>
+                        <text x="170" y="28" font-family="Inter" font-size="13" text-anchor="middle" fill="#60a5fa" font-weight="600">x<tspan baseline-shift="sub" font-size="10">v</tspan> = <tspan id="svg-ej1-xv">12.5</tspan> cm (Real)</text>
+                        <text x="38" y="130" font-family="Inter" font-size="12" text-anchor="middle" fill="#a78bfa" font-weight="600" transform="rotate(-90 38 130)">x<tspan baseline-shift="sub" font-size="9">a</tspan> = <tspan id="svg-ej1-xa">12.4</tspan> cm</text>
                         <text x="170" y="138" font-family="Inter" font-size="18" text-anchor="middle" font-weight="700" fill="#e0e7ff">A = x²</text>
                         <!-- Flecha de diferencia -->
                         <line x1="275" y1="40" x2="275" y2="216" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 3"/>
                         <line x1="280" y1="216" x2="280" y2="220" stroke="#f43f5e" stroke-width="1.5"/>
-                        <text x="300" y="238" font-family="Inter" font-size="11" fill="#f43f5e" font-weight="600">Δx = 0.1</text>
+                        <text x="300" y="238" font-family="Inter" font-size="11" fill="#f43f5e" font-weight="600">Δx = <tspan id="svg-ej1-dx">0.1</tspan></text>
                     </svg>
                 </div>
             </div>
@@ -104,12 +128,12 @@
                     <div class="step__content">
                         <h4>a) Error Absoluto \( E_a \)</h4>
                         <p>El error absoluto mide la diferencia entre el valor verdadero y el valor aproximado:</p>
-                        <div class="formula-box">
+                        <div class="formula-box" id="box-ej1-ea">
                             \[ E_a = |x_v - x_a| = |12.5 - 12.4| \]
                         </div>
                         <div class="result-badge">
                             <span class="result-badge__label">Resultado</span>
-                            <span class="result-badge__value">\( E_a = 0.1 \text{ cm} \)</span>
+                            <span class="result-badge__value" id="badge-ej1-ea">\( E_a = 0.1 \text{ cm} \)</span>
                         </div>
                     </div>
                 </div>
@@ -119,12 +143,12 @@
                     <div class="step__content">
                         <h4>b) Error Relativo Porcentual \( E_r(\%) \)</h4>
                         <p>Compara el error absoluto con la magnitud real, expresándolo en porcentaje:</p>
-                        <div class="formula-box">
+                        <div class="formula-box" id="box-ej1-er">
                             \[ E_r(\%) = \frac{E_a}{|x_v|} \times 100\% = \frac{0.1}{12.5} \times 100\% \]
                         </div>
                         <div class="result-badge">
                             <span class="result-badge__label">Resultado</span>
-                            <span class="result-badge__value">\( E_r(\%) = 0.8\% \)</span>
+                            <span class="result-badge__value" id="badge-ej1-er">\( E_r(\%) = 0.8\% \)</span>
                         </div>
                     </div>
                 </div>
@@ -135,12 +159,12 @@
                         <h4>c) Error Absoluto Propagado al Área \( \Delta A \)</h4>
                         <p>La función del área es \( A(x) = x^2 \). Su derivada: \( A'(x) = 2x \).</p>
                         <p>Evaluamos en el valor verdadero \( x_v = 12.5 \) con incertidumbre \( \Delta x = E_a = 0.1 \):</p>
-                        <div class="formula-box">
+                        <div class="formula-box" id="box-ej1-da">
                             \[ \Delta A \approx |A'(x_v)| \cdot \Delta x = |2 \times 12.5| \times 0.1 = 25 \times 0.1 \]
                         </div>
                         <div class="result-badge">
                             <span class="result-badge__label">Resultado</span>
-                            <span class="result-badge__value">\( \Delta A = 2.5 \text{ cm}^2 \)</span>
+                            <span class="result-badge__value" id="badge-ej1-da">\( \Delta A = 2.5 \text{ cm}^2 \)</span>
                         </div>
                     </div>
                 </div>
@@ -149,16 +173,16 @@
                     <div class="step__marker"><span>d</span></div>
                     <div class="step__content">
                         <h4>d) Error Relativo Porcentual Propagado \( E_r(A) (\%) \)</h4>
-                        <p>El área real es \( A = 12.5^2 = 156.25 \text{ cm}^2 \):</p>
-                        <div class="formula-box">
+                        <p>El área real es \( A = x_v^2 = \) <span id="val-ej1-areal">156.25</span> \( \text{cm}^2 \):</p>
+                        <div class="formula-box" id="box-ej1-era">
                             \[ E_r(A)(\%) = \frac{\Delta A}{A} \times 100\% = \frac{2.5}{156.25} \times 100\% \]
                         </div>
                         <div class="result-badge">
                             <span class="result-badge__label">Resultado</span>
-                            <span class="result-badge__value">\( E_r(A)(\%) = 1.6\% \)</span>
+                            <span class="result-badge__value" id="badge-ej1-era">\( E_r(A)(\%) = 1.6\% \)</span>
                         </div>
-                        <div class="insight-box">
-                            <strong>💡 Observación:</strong> El error relativo en el área (1.6%) es exactamente el doble del error relativo en la medida del lado (0.8%). Esto se debe a que \( A = x^2 \), y por la propagación lineal: \( E_r(A) \approx 2 \cdot E_r(x) \).
+                        <div class="insight-box" id="box-ej1-insight">
+                            <strong>💡 Observación:</strong> El error relativo en el área (<span id="val-ej1-era-disp">1.6</span>%) es exactamente el doble del error relativo en la medida del lado (<span id="val-ej1-er-disp">0.8</span>%). Esto se debe a que \( A = x^2 \), y por la propagación lineal: \( E_r(A) \approx 2 \cdot E_r(x) \).
                         </div>
                     </div>
                 </div>
@@ -183,6 +207,28 @@
                 </div>
             </div>
 
+            <!-- Control de Parámetros Dinámicos (Ejercicio 2) -->
+            <div class="param-panel">
+                <div class="param-panel__header">
+                    <span class="param-panel__badge">🎛️ DATOS EDITABLES EN TIEMPO REAL</span>
+                    <button class="btn-reset" id="btn-reset-ej2" type="button" title="Restablecer valores por defecto">↺ Restablecer</button>
+                </div>
+                <div class="param-panel__grid">
+                    <div class="param-input-group">
+                        <label class="param-label" for="inp-ej2-x">Punto a evaluar (\( x \)):</label>
+                        <div class="param-input-wrapper">
+                            <input type="number" class="param-input" id="inp-ej2-x" value="0.3" step="0.05">
+                        </div>
+                    </div>
+                    <div class="param-input-group">
+                        <label class="param-label" for="inp-ej2-a">Centro de Taylor (\( a \)):</label>
+                        <div class="param-input-wrapper">
+                            <input type="number" class="param-input" id="inp-ej2-a" value="0" step="0.1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Enunciado -->
             <div class="statement">
                 <div class="statement__icon">📊</div>
@@ -190,10 +236,10 @@
                     <h3>Enunciado</h3>
                     <p>Sea \( f(x) = e^x \).</p>
                     <ol type="a">
-                        <li>Obtenga el polinomio de Taylor de grado 1 y de grado 2 alrededor de \( a = 0 \).</li>
-                        <li>Utilice ambos polinomios para aproximar \( e^{0.3} \).</li>
-                        <li>Compare cada aproximación con el valor real de \( e^{0.3} \) (calculadora), calculando el error absoluto y el error relativo porcentual de cada una.</li>
-                        <li>Utilizando el residuo de Lagrange \( R_2(x) = \frac{f'''(\xi)}{3!} x^3 \) con \( \xi \in (0, 0.3) \), obtenga una cota superior del error de truncamiento para \( P_2(0.3) \) (acote \( e^\xi \) por \( e^{0.3} \)) y compárela con el error absoluto real obtenido en el inciso (c).</li>
+                        <li>Obtenga el polinomio de Taylor de grado 1 y de grado 2 alrededor de \( a = \) <strong class="highlight-val" id="disp-ej2-a">0</strong>.</li>
+                        <li>Utilice ambos polinomios para aproximar \( e^{ \) <strong class="highlight-val" id="disp-ej2-x">0.3</strong> \( } \).</li>
+                        <li>Compare cada aproximación con el valor real de \( e^{ \) <span id="disp-ej2-x2">0.3</span> \( } \) (calculadora), calculando el error absoluto y el error relativo porcentual de cada una.</li>
+                        <li>Utilizando el residuo de Lagrange \( R_2(x) = \frac{f'''(\xi)}{3!} x^3 \) con \( \xi \in (0, \) <span id="disp-ej2-x3">0.3</span> \() \), obtenga una cota superior del error de truncamiento para \( P_2( \) <span id="disp-ej2-x4">0.3</span> \( ) \) (acote \( e^\xi \) por \( e^{ \) <span id="disp-ej2-x5">0.3</span> \( } \)) y compárela con el error absoluto real obtenido en el inciso (c).</li>
                     </ol>
                 </div>
             </div>
@@ -207,10 +253,10 @@
                     <div class="step__content">
                         <h4>a) Polinomios de Taylor alrededor de \( a = 0 \)</h4>
                         <p>Para \( f(x) = e^x \), todas las derivadas son \( f^{(n)}(x) = e^x \). En \( a = 0 \): \( f^{(n)}(0) = 1 \).</p>
-                        <div class="formula-box">
+                        <div class="formula-box" id="box-ej2-p1-def">
                             \[ P_1(x) = 1 + x \]
                         </div>
-                        <div class="formula-box">
+                        <div class="formula-box" id="box-ej2-p2-def">
                             \[ P_2(x) = 1 + x + \frac{x^2}{2} \]
                         </div>
                     </div>
@@ -219,17 +265,17 @@
                 <div class="step" data-step="2b">
                     <div class="step__marker"><span>b</span></div>
                     <div class="step__content">
-                        <h4>b) Aproximación de \( e^{0.3} \)</h4>
-                        <p>Evaluamos ambos polinomios en \( x = 0.3 \):</p>
-                        <div class="formula-box">
+                        <h4>b) Aproximación de \( e^{x} \)</h4>
+                        <p>Evaluamos ambos polinomios en el punto \( x \):</p>
+                        <div class="formula-box" id="box-ej2-p1-eval">
                             \[ P_1(0.3) = 1 + 0.3 = 1.30000 \]
                         </div>
-                        <div class="formula-box">
+                        <div class="formula-box" id="box-ej2-p2-eval">
                             \[ P_2(0.3) = 1 + 0.3 + \frac{(0.3)^2}{2} = 1 + 0.3 + 0.045 = 1.34500 \]
                         </div>
                         <div class="result-badge">
                             <span class="result-badge__label">Valor real</span>
-                            <span class="result-badge__value">\( e^{0.3} = 1.3498588... \)</span>
+                            <span class="result-badge__value" id="badge-ej2-ereal">\( e^{0.3} = 1.3498588... \)</span>
                         </div>
                     </div>
                 </div>
@@ -238,13 +284,13 @@
                     <div class="step__marker"><span>c</span></div>
                     <div class="step__content">
                         <h4>c) Comparación con el Valor Real y Errores</h4>
-                        <p><strong>Para \( P_1(0.3) \):</strong></p>
-                        <div class="formula-box">
+                        <p><strong>Para \( P_1 \):</strong></p>
+                        <div class="formula-box" id="box-ej2-p1-err">
                             \[ E_a(P_1) = |e^{0.3} - P_1(0.3)| = |1.34986 - 1.30000| = 0.04986 \]
                             \[ E_r(P_1) = \frac{0.04986}{1.34986} \times 100\% = 3.6935\% \]
                         </div>
-                        <p><strong>Para \( P_2(0.3) \):</strong></p>
-                        <div class="formula-box">
+                        <p><strong>Para \( P_2 \):</strong></p>
+                        <div class="formula-box" id="box-ej2-p2-err">
                             \[ E_a(P_2) = |e^{0.3} - P_2(0.3)| = |1.34986 - 1.34500| = 0.00486 \]
                             \[ E_r(P_2) = \frac{0.00486}{1.34986} \times 100\% = 0.3600\% \]
                         </div>
@@ -261,16 +307,16 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>\( P_1(0.3) \)</td>
-                                        <td>1.30000</td>
-                                        <td>0.04986</td>
-                                        <td>3.6935%</td>
+                                        <td>\( P_1 \)</td>
+                                        <td id="tbl-ej2-p1-val">1.30000</td>
+                                        <td id="tbl-ej2-p1-ea">0.04986</td>
+                                        <td id="tbl-ej2-p1-er">3.6935%</td>
                                     </tr>
                                     <tr class="highlight-row">
-                                        <td>\( P_2(0.3) \)</td>
-                                        <td>1.34500</td>
-                                        <td>0.00486</td>
-                                        <td>0.3600%</td>
+                                        <td>\( P_2 \)</td>
+                                        <td id="tbl-ej2-p2-val">1.34500</td>
+                                        <td id="tbl-ej2-p2-ea">0.00486</td>
+                                        <td id="tbl-ej2-p2-er">0.3600%</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -281,21 +327,21 @@
                 <div class="step" data-step="2d">
                     <div class="step__marker"><span>d</span></div>
                     <div class="step__content">
-                        <h4>d) Residuo de Lagrange para \( P_2(0.3) \) y Cota de Truncamiento</h4>
+                        <h4>d) Residuo de Lagrange para \( P_2 \) y Cota de Truncamiento</h4>
                         <p>El residuo de Lagrange para el polinomio de grado \( n = 2 \) es:</p>
-                        <div class="formula-box">
-                            \[ R_2(x) = \frac{f'''(\xi)}{3!} x^3, \quad \xi \in (0, 0.3) \]
+                        <div class="formula-box" id="box-ej2-lagrange-def">
+                            \[ R_2(x) = \frac{f'''(\xi)}{3!} x^3, \quad \xi \in (0, x) \]
                         </div>
-                        <p>Como \( f'''(\xi) = e^\xi \) es monótonamente creciente, acotamos \( e^\xi \leq e^{0.3} \):</p>
-                        <div class="formula-box">
+                        <p>Como \( f'''(\xi) = e^\xi \) es monótonamente creciente, acotamos \( e^\xi \leq e^x \):</p>
+                        <div class="formula-box" id="box-ej2-lagrange-eval">
                             \[ |R_2(0.3)| \leq \frac{e^{0.3}}{3!} \cdot (0.3)^3 = \frac{1.34986}{6} \times 0.027 = 0.006074 \]
                         </div>
                         <div class="result-badge">
                             <span class="result-badge__label">Cota de Lagrange</span>
-                            <span class="result-badge__value">\( |R_2| \leq 0.006074 \)</span>
+                            <span class="result-badge__value" id="badge-ej2-lagrange">\( |R_2| \leq 0.006074 \)</span>
                         </div>
-                        <div class="insight-box">
-                            <strong>✅ Verificación:</strong> El error absoluto real obtenido en el inciso (c) (\( 0.00486 \)) es estrictamente <strong>menor</strong> que la cota de Lagrange (\( 0.006074 \)). Esto valida la propiedad teórica del Residuo de Lagrange como límite superior del error de truncamiento.
+                        <div class="insight-box" id="box-ej2-insight">
+                            <strong>✅ Verificación:</strong> El error absoluto real obtenido en el inciso (c) (<span id="val-ej2-ea-disp">0.00486</span>) es estrictamente <strong>menor</strong> que la cota de Lagrange (<span id="val-ej2-lagrange-disp">0.006074</span>). Esto valida la propiedad teórica del Residuo de Lagrange como límite superior del error de truncamiento.
                         </div>
                     </div>
                 </div>
@@ -324,7 +370,48 @@
                 <span class="exercise__number">03</span>
                 <div>
                     <h2 class="exercise__title">Síntesis integradora</h2>
-                    <span class="exercise__points">10 pts</span>
+                              <!-- Control de Parámetros Dinámicos (Ejercicio 3) -->
+            <div class="param-panel">
+                <div class="param-panel__header">
+                    <span class="param-panel__badge">🎛️ DATOS EDITABLES EN TIEMPO REAL</span>
+                    <button class="btn-reset" id="btn-reset-ej3" type="button" title="Restablecer valores por defecto">↺ Restablecer</button>
+                </div>
+                <div class="param-panel__grid param-panel__grid--3col">
+                    <div class="param-input-group">
+                        <label class="param-label" for="inp-ej3-L">Longitud (\( L \)):</label>
+                        <div class="param-input-wrapper">
+                            <input type="number" class="param-input" id="inp-ej3-L" value="1.000" step="0.001">
+                            <span class="param-unit">m</span>
+                        </div>
+                    </div>
+                    <div class="param-input-group">
+                        <label class="param-label" for="inp-ej3-dL">Incertidumbre (\( \Delta L \)):</label>
+                        <div class="param-input-wrapper">
+                            <input type="number" class="param-input" id="inp-ej3-dL" value="0.002" step="0.001">
+                            <span class="param-unit">m</span>
+                        </div>
+                    </div>
+                    <div class="param-input-group">
+                        <label class="param-label" for="inp-ej3-T">Período (\( T \)):</label>
+                        <div class="param-input-wrapper">
+                            <input type="number" class="param-input" id="inp-ej3-T" value="2.006" step="0.001">
+                            <span class="param-unit">s</span>
+                        </div>
+                    </div>
+                    <div class="param-input-group">
+                        <label class="param-label" for="inp-ej3-dT">Incertidumbre (\( \Delta T \)):</label>
+                        <div class="param-input-wrapper">
+                            <input type="number" class="param-input" id="inp-ej3-dT" value="0.004" step="0.001">
+                            <span class="param-unit">s</span>
+                        </div>
+                    </div>
+                    <div class="param-input-group">
+                        <label class="param-label" for="inp-ej3-greal">Gravedad real (\( g_{real} \)):</label>
+                        <div class="param-input-wrapper">
+                            <input type="number" class="param-input" id="inp-ej3-greal" value="9.8" step="0.01">
+                            <span class="param-unit">m/s²</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -337,9 +424,9 @@
                     <div class="formula-box" style="text-align: center;">
                         \[ g = \frac{4\pi^2 L}{T^2} \]
                     </div>
-                    <p>donde \( L \) es la longitud del péndulo y \( T \) el período de oscilación. En el laboratorio se midió \( L = 1.000 \) m con \( \Delta L = 0.002 \) m, y \( T = 2.006 \) s con \( \Delta T = 0.004 \) s.</p>
+                    <p>donde \( L \) es la longitud del péndulo y \( T \) el período de oscilación. En el laboratorio se midió \( L = \) <strong class="highlight-val" id="disp-ej3-L">1.000</strong> m con \( \Delta L = \) <strong class="highlight-val" id="disp-ej3-dL">0.002</strong> m, y \( T = \) <strong class="highlight-val" id="disp-ej3-T">2.006</strong> s con \( \Delta T = \) <strong class="highlight-val" id="disp-ej3-dT">0.004</strong> s.</p>
                     <ol type="a">
-                        <li>Calcule el valor experimental de \( g \) y compárelo con \( g_{real} = 9.8 \text{ m/s}^2 \) mediante el error absoluto y el error relativo porcentual.</li>
+                        <li>Calcule el valor experimental de \( g \) y compárelo con \( g_{real} = \) <span id="disp-ej3-greal">9.8</span> \( \text{m/s}^2 \) mediante el error absoluto y el error relativo porcentual.</li>
                         <li>Calcule las derivadas parciales \( \frac{\partial g}{\partial L} \) y \( \frac{\partial g}{\partial T} \).</li>
                         <li>Estime \( \Delta g \) por propagación del error y compárelo con el error absoluto obtenido en el inciso (a). ¿La incertidumbre experimental es coherente con la discrepancia observada?</li>
                         <li>(Integración con Taylor) Considerando \( g \) como función de \( T \) solamente (con \( L \) fijo), obtenga el polinomio de Taylor de grado 1 de \( g(T) \) alrededor de \( T = 2 \) y utilícelo para estimar \( g(2.006) \). Compare este resultado con el cálculo directo del inciso (a) y discuta la relación entre la aproximación lineal de Taylor y la fórmula de propagación del error de primer orden.</li>
@@ -388,8 +475,8 @@
                         <!-- Pivote -->
                         <circle cx="150" cy="25" r="5" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/>
                         <!-- Etiquetas (no rotan) -->
-                        <text x="100" y="135" font-family="Inter, sans-serif" font-size="12" fill="#60a5fa" font-weight="600">L = 1.000 m</text>
-                        <text x="95" y="285" font-family="Inter, sans-serif" font-size="12" fill="#a78bfa" font-weight="600">T = 2.006 s</text>
+                        <text x="100" y="135" font-family="Inter, sans-serif" font-size="12" fill="#60a5fa" font-weight="600">L = <tspan id="svg-ej3-L">1.000</tspan> m</text>
+                        <text x="95" y="285" font-family="Inter, sans-serif" font-size="12" fill="#a78bfa" font-weight="600">T = <tspan id="svg-ej3-T">2.006</tspan> s</text>
                         <!-- Línea acotada L -->
                         <line x1="125" y1="30" x2="125" y2="210" stroke="rgba(96,165,250,0.25)" stroke-width="1" stroke-dasharray="3 3"/>
                         <line x1="120" y1="30" x2="130" y2="30" stroke="rgba(96,165,250,0.4)" stroke-width="1"/>
@@ -406,16 +493,16 @@
                     <div class="step__marker"><span>a</span></div>
                     <div class="step__content">
                         <h4>a) Valor Experimental de \( g \) y Errores</h4>
-                        <p>Evaluamos la fórmula \( g_{exp} = \frac{4\pi^2 L}{T^2} \) con \( L = 1.000 \) m y \( T = 2.006 \) s:</p>
-                        <div class="formula-box">
+                        <p>Evaluamos la fórmula \( g_{exp} = \frac{4\pi^2 L}{T^2} \):</p>
+                        <div class="formula-box" id="box-ej3-gexp">
                             \[ g_{exp} = \frac{4\pi^2 (1.000)}{(2.006)^2} = \frac{39.4784176}{4.024036} = 9.81060 \text{ m/s}^2 \]
                         </div>
                         <div class="result-badge">
                             <span class="result-badge__label">Gravedad experimental</span>
-                            <span class="result-badge__value">\( g_{exp} = 9.81060 \text{ m/s}^2 \)</span>
+                            <span class="result-badge__value" id="badge-ej3-gexp">\( g_{exp} = 9.81060 \text{ m/s}^2 \)</span>
                         </div>
-                        <p>Comparación con \( g_{real} = 9.8 \text{ m/s}^2 \):</p>
-                        <div class="formula-box">
+                        <p>Comparación con \( g_{real} \):</p>
+                        <div class="formula-box" id="box-ej3-errors">
                             \[ E_a = |g_{real} - g_{exp}| = |9.8 - 9.81060| = 0.01060 \text{ m/s}^2 \]
                             \[ E_r(\%) = \frac{0.01060}{9.8} \times 100\% = 0.1082\% \]
                         </div>
@@ -428,11 +515,11 @@
                         <h4>b) Cálculo de las Derivadas Parciales \( \frac{\partial g}{\partial L} \) y \( \frac{\partial g}{\partial T} \)</h4>
                         <p>Partiendo de \( g(L,T) = \frac{4\pi^2 L}{T^2} \):</p>
                         <p><strong>1. Derivada parcial respecto a \( L \):</strong></p>
-                        <div class="formula-box">
+                        <div class="formula-box" id="box-ej3-dgl">
                             \[ \frac{\partial g}{\partial L} = \frac{4\pi^2}{T^2} = \frac{39.4784}{(2.006)^2} = 9.8106 \text{ s}^{-2} \]
                         </div>
                         <p><strong>2. Derivada parcial respecto a \( T \):</strong></p>
-                        <div class="formula-box">
+                        <div class="formula-box" id="box-ej3-dgt">
                             \[ \frac{\partial g}{\partial T} = -\frac{8\pi^2 L}{T^3} = -\frac{78.9568 \times 1.000}{(2.006)^3} = -9.7814 \text{ m/s}^3 \]
                         </div>
                     </div>
@@ -442,21 +529,19 @@
                     <div class="step__marker"><span>c</span></div>
                     <div class="step__content">
                         <h4>c) Estimación de \( \Delta g \) por Propagación del Error y Coherencia Experimental</h4>
-                        <p>Aplicando la fórmula de propagación de incertidumbre lineal con \( \Delta L = 0.002 \text{ m} \) y \( \Delta T = 0.004 \text{ s} \):</p>
-                        <div class="formula-box">
-                            \[ \Delta g = \left|\frac{\partial g}{\partial L}\right| \Delta L + \left|\frac{\partial g}{\partial T}\right| \Delta T \]
-                            \[ \Delta g = |9.8106| \times (0.002) + |-9.7814| \times (0.004) \]
-                            \[ \Delta g = 0.01962 + 0.03913 = 0.05875 \text{ m/s}^2 \]
+                        <p>Aplicando la fórmula de propagación de incertidumbre lineal:</p>
+                        <div class="formula-box" id="box-ej3-deltag">
+                            \[ \Delta g = \left|\frac{\partial g}{\partial L}\right| \Delta L + \left|\frac{\partial g}{\partial T}\right| \Delta T = 0.05875 \text{ m/s}^2 \]
                         </div>
                         <div class="result-badge">
                             <span class="result-badge__label">Incertidumbre propagada</span>
-                            <span class="result-badge__value">\( \Delta g = 0.05875 \text{ m/s}^2 \)</span>
+                            <span class="result-badge__value" id="badge-ej3-deltag">\( \Delta g = 0.05875 \text{ m/s}^2 \)</span>
                         </div>
-                        <div class="insight-box">
+                        <div class="insight-box" id="box-ej3-coherence">
                             <strong>✅ Evaluación de Coherencia Experimental:</strong><br>
-                            - Discrepancia u error absoluto real: \( E_a = |g_{real} - g_{exp}| = 0.01060 \text{ m/s}^2 \)<br>
-                            - Incertidumbre propagada estimada: \( \Delta g = 0.05875 \text{ m/s}^2 \)<br><br>
-                            <strong>Conclusión de coherencia:</strong> Como <strong>\( \Delta g (0.05875 \text{ m/s}^2) > E_a (0.01060 \text{ m/s}^2) \)</strong>, la discrepancia observada entre el valor de laboratorio y el valor de referencia se encuentra <strong>dentro del margen de error instrumental</strong> de las mediciones de \( L \) y \( T \). Por lo tanto, <strong>sí, la incertidumbre experimental es plenamente coherente con la discrepancia observada.</strong>
+                            - Discrepancia real (\( E_a \)): <span id="val-ej3-ea-disp">0.01060</span> \( \text{m/s}^2 \)<br>
+                            - Incertidumbre propagada (\( \Delta g \)): <span id="val-ej3-deltag-disp">0.05875</span> \( \text{m/s}^2 \)<br><br>
+                            <span id="val-ej3-coherence-verdict">Como <strong>\( \Delta g > E_a \)</strong>, la discrepancia observada se encuentra dentro del margen de error instrumental. ¡El resultado experimental es plenamente coherente!</span>
                         </div>
                     </div>
                 </div>
@@ -465,35 +550,29 @@
                     <div class="step__marker"><span>d</span></div>
                     <div class="step__content">
                         <h4>d) Integración con Taylor de Grado 1 y Discusión</h4>
-                        <p>Considerando \( g \) como función de \( T \) solamente con \( L = 1.000 \) m fijo: \( g(T) = \frac{4\pi^2}{T^2} \).</p>
+                        <p>Considerando \( g \) como función de \( T \) solamente: \( g(T) = \frac{4\pi^2 L}{T^2} \).</p>
                         <p>Evaluamos la función y su primera derivada en \( T_0 = 2 \):</p>
-                        <div class="formula-box">
-                            \[ g(2) = \frac{4\pi^2}{2^2} = \pi^2 \approx 9.86960 \text{ m/s}^2 \]
-                            \[ g'(T) = -\frac{8\pi^2}{T^3} \implies g'(2) = -\frac{8\pi^2}{8} = -\pi^2 \approx -9.86960 \text{ m/s}^3 \]
+                        <div class="formula-box" id="box-ej3-taylor-eval">
+                            \[ g(2) = \pi^2 \approx 9.86960 \text{ m/s}^2, \quad g'(2) \approx -9.86960 \text{ m/s}^3 \]
                         </div>
                         <p>Polinomio de Taylor de grado 1 alrededor de \( T_0 = 2 \):</p>
-                        <div class="formula-box">
-                            \[ P_1(T) = g(2) + g'(2)(T - 2) = \pi^2 - \pi^2(T - 2) \]
-                        </div>
-                        <p>Estimación para \( T = 2.006 \):</p>
-                        <div class="formula-box">
-                            \[ P_1(2.006) = \pi^2 - \pi^2(2.006 - 2) = \pi^2 - 0.006\pi^2 = 9.86960 - 0.05922 = 9.81038 \text{ m/s}^2 \]
+                        <div class="formula-box" id="box-ej3-taylor-poly">
+                            \[ P_1(T) = g(2) + g'(2)(T - 2) \]
                         </div>
                         <div class="result-badge">
                             <span class="result-badge__label">Aproximación por Taylor</span>
-                            <span class="result-badge__value">\( P_1(2.006) \approx 9.8104 \text{ m/s}^2 \)</span>
+                            <span class="result-badge__value" id="badge-ej3-taylor">\( P_1(2.006) \approx 9.8104 \text{ m/s}^2 \)</span>
                         </div>
-                        <div class="insight-box">
-                            <strong>📊 Comparación con el cálculo directo (inciso a):</strong><br>
-                            - Cálculo directo: \( g_{exp} = 9.81060 \text{ m/s}^2 \)<br>
-                            - Aproximación de Taylor: \( P_1(2.006) = 9.81038 \text{ m/s}^2 \)<br>
-                            - Diferencia relativa: \( \frac{|9.81060 - 9.81038|}{9.81060} \times 100\% = 0.0022\% \) (coincidencia casi idéntica).<br><br>
-                            <strong>💡 Discusión de la relación entre Taylor y la fórmula de propagación de primer orden:</strong><br>
-                            La aproximación lineal de Taylor expresa la variación de la función como \( g(T) - g(T_0) \approx g'(T_0) \Delta T \). Al tomar el valor absoluto, obtenemos \( \Delta g \approx |g'(T_0)| \Delta T \). Esto demuestra que <strong>la fórmula diferencial de propagación del error de primer orden es formalmente idéntica al término de primer grado de la Serie de Taylor</strong>, evidenciando el nexo fundamental entre el análisis de errores experimental y el Cálculo Diferencial.
+                        <div class="insight-box" id="box-ej3-taylor-insight">
+                            <strong>📊 Comparación con el cálculo directo:</strong><br>
+                            - Cálculo directo (\( g_{exp} \)): <span id="val-ej3-gexp-disp">9.81060</span> \( \text{m/s}^2 \)<br>
+                            - Aproximación de Taylor (\( P_1 \)): <span id="val-ej3-taylor-disp">9.81038</span> \( \text{m/s}^2 \)<br><br>
+                            <strong>💡 Discusión de la relación entre Taylor y propagación de errores:</strong><br>
                         </div>
                     </div>
                 </div>
             </div>
+
 
             <!-- Gráfico: g(T) vs Taylor -->
             <div class="chart-card">
