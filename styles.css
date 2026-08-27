@@ -681,12 +681,13 @@ body {
     margin: var(--sp-lg) 0;
     padding: var(--sp-md) var(--sp-lg);
     border-radius: var(--radius-sm);
-    background: rgba(251, 191, 36, 0.06);
-    border: 1px solid rgba(251, 191, 36, 0.18);
-    color: var(--clr-accent-amber);
+    background: rgba(129, 140, 248, 0.08);
+    border: 1px solid rgba(129, 140, 248, 0.25);
+    color: #e0e7ff;
     font-size: 0.92rem;
     line-height: 1.6;
 }
+
 
 /* ================================================
    COMPARISON TABLE
@@ -1121,9 +1122,9 @@ body {
     padding: var(--sp-xl);
     transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
     display: flex;
-    flex-direction: column;
-    gap: var(--sp-md);
     overflow: hidden;
+    backdrop-filter: blur(12px);
+    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 /* Colored accent bar at top of each conclusion card */
@@ -1133,7 +1134,7 @@ body {
     top: 0;
     left: 0;
     right: 0;
-    height: 4px;
+    height: 3px;
     background: var(--grad-accent);
 }
 
@@ -1146,7 +1147,7 @@ body {
 }
 
 .conclusion-card:nth-child(4)::before {
-    background: var(--grad-warm);
+    background: var(--grad-accent);
 }
 
 .conclusion-card:hover {
@@ -1182,7 +1183,7 @@ body {
 }
 
 .conclusion-card:nth-child(4) .conclusion-card__icon {
-    background: rgba(251, 191, 36, 0.12);
+    background: rgba(167, 139, 250, 0.12);
 }
 
 .conclusion-card__header h4 {

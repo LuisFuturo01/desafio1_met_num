@@ -238,10 +238,13 @@ function recalcEj2() {
 
     // Statement displays
     document.getElementById('disp-ej2-a').textContent = a;
-    ['disp-ej2-x', 'disp-ej2-x2', 'disp-ej2-x3', 'disp-ej2-x4', 'disp-ej2-x5'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = x;
-    });
+    const exHtml = `\\( e^{${x}} \\)`;
+    const elEx = document.getElementById('disp-ej2-ex'); if (elEx) elEx.innerHTML = exHtml;
+    const elEx2 = document.getElementById('disp-ej2-ex2'); if (elEx2) elEx2.innerHTML = exHtml;
+    const elEx3 = document.getElementById('disp-ej2-ex3'); if (elEx3) elEx3.innerHTML = exHtml;
+    const elRange = document.getElementById('disp-ej2-range'); if (elRange) elRange.innerHTML = `\\( \\xi \\in (0, ${x}) \\)`;
+    const elP2x = document.getElementById('disp-ej2-p2x'); if (elP2x) elP2x.innerHTML = `\\( P_2(${x}) \\)`;
+
 
     // Step formulas & badges
     document.getElementById('box-ej2-p1-eval').innerHTML = `\\[ P_1(${x}) = 1 + ${x} = ${p1.toFixed(5)} \\]`;
