@@ -1107,9 +1107,8 @@ body {
 
 /* --- Conclusions Grid --- */
 .conclusions-grid {
-
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: var(--sp-xl);
     margin-top: var(--sp-xl);
 }
@@ -1120,12 +1119,14 @@ body {
     border: 1px solid var(--clr-border);
     border-radius: var(--radius-lg);
     padding: var(--sp-xl);
-    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
     display: flex;
+    flex-direction: column;
+    gap: var(--sp-md);
     overflow: hidden;
     backdrop-filter: blur(12px);
     transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
+
 
 /* Colored accent bar at top of each conclusion card */
 .conclusion-card::before {
@@ -1570,19 +1571,41 @@ body {
         padding: var(--sp-sm) var(--sp-md);
     }
 
+    /* Conclusions & Params mobile */
+    .conclusions-grid {
+        grid-template-columns: 1fr;
+        gap: var(--sp-md);
+    }
+
+    .conclusion-card {
+        padding: var(--sp-md);
+    }
+
+    .conclusion-card__header h4 {
+        font-size: 0.95rem;
+    }
+
+    .conclusion-card p {
+        font-size: 0.86rem;
+    }
+
+    .param-panel {
+        padding: var(--sp-md);
+    }
+
+    .param-panel__grid,
+    .param-panel__grid--3col {
+        grid-template-columns: 1fr;
+    }
+
+    .footer__members-grid {
+        grid-template-columns: 1fr;
+    }
+
     /* FAB smaller */
     .fab-integrantes {
         bottom: 16px;
         right: 16px;
-        padding: 10px 16px;
-        font-size: 0.82rem;
-    }
-
-    .fab-integrantes__text {
-        display: none;
-    }
-
-    .fab-integrantes {
         padding: 14px;
         border-radius: 50%;
         width: 54px;
@@ -1590,10 +1613,15 @@ body {
         justify-content: center;
     }
 
+    .fab-integrantes__text {
+        display: none;
+    }
+
     .fab-integrantes__icon {
         font-size: 1.4rem;
     }
 }
+
 
 /* --- Very small screens --- */
 @media (max-width: 380px) {
